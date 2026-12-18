@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>STS LABS — Sixteen instruments. Free and open source.</title>
+  <meta name="description" content="Sixteen synthesizers and drum machines for your DAW — VST3 and CLAP for Windows, free and open source (GPL-3.0). STS LABS by Stereotape Syndicate.">
+  <meta name="theme-color" content="#050607">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="STS LABS — Sixteen instruments. Free and open source.">
+  <meta property="og:description" content="Synthesizers and drum machines for your DAW — VST3 and CLAP for Windows. Every sound, every knob, every line of code: yours.">
+  <meta property="og:image" content="https://sts-labs-projects.github.io/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/BarlowSemiCondensed-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#instruments">Skip to the instruments</a>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="STS LABS by Stereotape Syndicate — top">
+      <span class="logo" data-logo aria-hidden="true"></span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#film">Film</a>
+      <a href="#instruments">Instruments</a>
+      <a href="#open-source">Open source</a>
+      <a href="#install">Install</a>
+      <a href="#follow">Follow</a>
+    </nav>
+    <a class="btn btn-small" href="https://github.com/STS-LABS-PROJECTS" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <!-- the 3D stage: fixed behind the hero and the turntable -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <div class="stage-glow"></div>
+    <canvas id="stage-canvas"></canvas>
+  </div>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-pin">
+        <div class="hero-copy">
+          <div class="hero-logo logo" data-logo role="img" aria-label="STS LABS"></div>
+          <p class="kicker">by Stereotape Syndicate</p>
+          <h1><span class="l1">Sixteen instruments.</span> <span class="l2 grad">Free and open source.</span></h1>
+          <p class="lede">Synthesizers and drum machines for your DAW — VST3 and CLAP for Windows. Every sound, every knob, every line of code: yours.</p>
+          <div class="ctas">
+            <a class="btn btn-primary" href="#instruments">Get the instruments</a>
+            <a class="btn btn-glass" href="#film"><span class="play-ico" aria-hidden="true"></span>Watch the film</a>
+          </div>
+        </div>
+        <div class="scroll-hint" aria-hidden="true"><span></span>Scroll</div>
+      </div>
+    </section>
+
+    <section class="design" id="design" aria-label="Designed as one family">
+      <div class="design-pin">
+        <div class="panels">
+          <article class="panel" data-stage="0">
+            <p class="kicker accent">Designed as one family</p>
+            <h2>One look.<br>Sixteen voices.</h2>
+            <p>Every instrument speaks the same interface language: big animated displays, a clear grid, and the same gestures and shortcuts everywhere. Learn one, play them all.</p>
+          </article>
+          <article class="panel" data-stage="1">
+            <p class="kicker accent">Made for playing</p>
+            <h2>Scale it.<br>Undo it. Find it.</h2>
+            <p>Resize from 75 to 200 %, undo and redo every move, read a tooltip on every control, and search a preset browser that knows every bank.</p>
+          </article>
+          <article class="panel" data-stage="2">
+            <p class="kicker accent">Sixteen classics</p>
+            <h2>Born from<br>the legends.</h2>
+            <p>Each instrument is inspired by a classic machine — the TB-303, the Minimoog, the Prophet-5, the DX7, the TR-808 and more — and built from scratch with its own sound engine.</p>
+          </article>
+        </div>
+        <div class="design-name" aria-hidden="true"><span class="dn-pre">STS-</span><span class="dn-name"></span></div>
+      </div>
+    </section>
+
+    <section class="film" id="film">
+      <div class="wrap">
+        <p class="kicker" data-reveal>The film</p>
+        <h2 class="section-title" data-reveal>Hear them. <span class="grad">All sixteen.</span></h2>
+        <div class="player" data-reveal>
+          <video id="film-video" preload="metadata" playsinline poster="media/poster.jpg">
+            <source src="media/sts-launch.mp4" type="video/mp4">
+          </video>
+          <button class="player-play" id="film-play" type="button" aria-label="Play the film with sound">
+            <span class="pp-ring"></span><span class="pp-tri"></span>
+          </button>
+          <p class="player-meta">1:30 · sound on</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="instruments" id="instruments">
+      <div class="wrap">
+        <p class="kicker" data-reveal>The line</p>
+        <h2 class="section-title" data-reveal>Pick one.<br><span class="grad">Or take them all.</span></h2>
+        <p class="section-lede" data-reveal>Sixteen instruments in five families. Free to download, free to study, free to change.</p>
+        <div class="filters" role="toolbar" aria-label="Filter by family" id="filters" data-reveal></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+
+    <section class="oss" id="open-source">
+      <div class="wrap oss-wrap">
+        <div class="oss-copy">
+          <p class="kicker" data-reveal>Open source</p>
+          <h2 class="section-title" data-reveal>Read every line.</h2>
+          <p class="section-lede" data-reveal>Each instrument lives in its own repository under the GPL-3.0: the sound engine, the interface, the build scripts and the tests. Build it yourself, learn from it, make it better.</p>
+          <dl class="stats" data-reveal>
+            <div><dt data-count="16">16</dt><dd>repositories</dd></div>
+            <div><dt data-count="tests">228</dt><dd>test scenarios</dd></div>
+            <div><dt data-count="params">1,653</dt><dd>parameters</dd></div>
+            <div><dt data-count="5">5</dt><dd>families</dd></div>
+          </dl>
+        </div>
+        <div class="term" data-reveal>
+          <div class="term-bar"><i></i><i></i><i></i><span>PowerShell</span></div>
+          <pre id="term"><code></code></pre>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="repos" id="repos" data-reveal></div>
+      </div>
+    </section>
+
+    <section class="install" id="install">
+      <div class="wrap">
+        <p class="kicker" data-reveal>Install</p>
+        <h2 class="section-title" data-reveal>Up and running<br>in a minute.</h2>
+        <ol class="steps">
+          <li data-reveal><span class="n">1</span><h3>Download</h3><p>Pick an instrument and grab its zip from the release page.</p></li>
+          <li data-reveal><span class="n">2</span><h3>Copy</h3><p><b>VST3:</b> the <code>.vst3</code> folder into <code>C:\Program&nbsp;Files\Common&nbsp;Files\VST3\</code>.<br><b>CLAP:</b> the <code>.clap</code> file <em>and</em> its <code>-web</code> folder into <code>…\Common&nbsp;Files\CLAP\</code>.</p></li>
+          <li data-reveal><span class="n">3</span><h3>Play</h3><p>Rescan plug-ins in your host and load it on an instrument track.</p></li>
+        </ol>
+        <p class="req" data-reveal>Windows 10 or 11, 64-bit · a VST3 or CLAP host (tested in Ableton Live and REAPER) · the Microsoft Edge WebView2 Runtime, already part of Windows 11.</p>
+      </div>
+    </section>
+
+    <section class="follow" id="follow">
+      <div class="wrap">
+        <p class="kicker" data-reveal>Follow the lab</p>
+        <h2 class="section-title" data-reveal>Stay close.<br><span class="grad">New sounds land here first.</span></h2>
+        <div class="handles" data-reveal>
+          <a class="handle" href="https://www.instagram.com/sts.labs/" target="_blank" rel="noopener">
+            <span class="mark" aria-hidden="true"></span><span><b>@sts.labs</b><small>STS LABS</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="handle alt" href="https://www.instagram.com/stereotapesyndicate/" target="_blank" rel="noopener">
+            <span class="mark" aria-hidden="true"></span><span><b>@stereotapesyndicate</b><small>Stereotape Syndicate</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-wrap">
+      <div class="foot-brand"><span class="logo" data-logo role="img" aria-label="STS LABS"></span><div><span>by Stereotape Syndicate</span></div></div>
+      <div class="foot-links">
+        <a href="https://github.com/STS-LABS-PROJECTS" target="_blank" rel="noopener">GitHub</a>
+        <a href="#instruments">Instruments</a>
+        <a href="#film">Film</a>
+        <a href="#install">Install</a>
+        <a href="https://www.instagram.com/sts.labs/" target="_blank" rel="noopener">@sts.labs</a>
+        <a href="https://www.instagram.com/stereotapesyndicate/" target="_blank" rel="noopener">@stereotapesyndicate</a>
+      </div>
+      <p class="legal">Free software under the GPL-3.0-or-later. © 2026 STS LABS by Stereotape Syndicate.<br>VST is a registered trademark of Steinberg Media Technologies GmbH. All other trademarks are the property of their respective owners.<br>Classic instruments are named only to say what inspired each STS instrument; STS LABS is not affiliated with or endorsed by their makers.</p>
+    </div>
+  </footer>
+
+  <!-- an instrument up close -->
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner">
+      <button class="sheet-close" type="button" aria-label="Close" data-close>×</button>
+      <div class="sheet-view">
+        <canvas id="sheet-canvas" aria-label="The instrument in 3D: drag to turn it"></canvas>
+        <p class="sheet-hint">Drag to turn</p>
+      </div>
+      <div class="sheet-copy">
+        <p class="kicker accent" id="sheet-family"></p>
+        <h2 id="sheet-title"></h2>
+        <p class="sheet-insp" id="sheet-insp"></p>
+        <p class="sheet-about" id="sheet-about"></p>
+        <ul class="sheet-features" id="sheet-features"></ul>
+        <dl class="sheet-facts" id="sheet-facts"></dl>
+        <div class="sheet-actions" id="sheet-actions"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
